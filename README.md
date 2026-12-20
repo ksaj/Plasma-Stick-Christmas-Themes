@@ -35,20 +35,9 @@ The program deliberately uses the original Pimoroni `plasma` API. If you already
 
 The display uses 49 of the 50 LEDs. A single strand is folded back and forth into seven rows, rather than using a purpose-built LED matrix. The remaining LED (index 0, nearest the controller) is kept off.
 
-The following diagram shows the zero-based physical LED indices in the intended viewing orientation:
+The following diagram shows the physical LED indices and the continuous serpentine wiring path in the intended viewing orientation:
 
-```text
-49  48  47  46  45  44  43
-36  37  38  39  40  41  42
-35  34  33  32  31  30  29
-22  23  24  25  26  27  28
-21  20  19  18  17  16  15
- 8   9  10  11  12  13  14
- 7   6   5   4   3   2   1
-                         0 (unused)
-                         |
-                    Plasma Stick
-```
+![7 × 7 Christmas Plasma Stick serpentine LED wiring, with the controller and spare LED at the bottom-right](KSAJ-plasma-stick-array.svg)
 
 - The data input begins at the bottom-right corner and the last LED is at the top-left.
 - LED 46, in the centre of the top row, becomes the star on the Christmas tree.
