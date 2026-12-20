@@ -1,4 +1,4 @@
-# Plasma Stick 2040 W – Conway's Christmas Lights
+# Plasma Stick 2040 W – Multi-Scene Christmas Lights
 
 **Author:** (shared publicly, consider thanking [KarstenJohansson@gmail.com](mailto:KarstenJohansson@gmail.com) if you use this!)  
 **License:** Public Domain / Unlicense  
@@ -10,7 +10,9 @@
 
 This project transforms your Plasma Stick into a miniature animated Christmas window display using a single strand of 50 LEDs arranged into a 7 × 7 grid.
 
-It combines traditional Christmas imagery with a little computer science. The show begins with a glider from Conway's Game of Life, followed by a Christmas tree, falling snow, a flickering candle and an animated wreath. The deliberately low-resolution display has a nostalgic Christmas-light charm, with independently twinkling lights, classic festive colours and subtle brightness effects.
+It's designed to bring a little old-fashioned Christmas charm to a modern LED display. Five animated scenes range from a mathematical glider with a festive ribbon to an ornament-covered Christmas tree, drifting snowfall, a flickering candle and a glowing wreath.
+
+The deliberately low-resolution display captures the nostalgic feel of traditional Christmas lights, with classic festive colours, independently twinkling pixels and a mixture of discrete movement and smooth brightness effects. Several scenes incorporate random behaviour, so successive runs are not always identical.
 
 Each of the five scenes runs for 30 seconds. The complete two-and-a-half-minute show repeats automatically for as long as the device is powered.
 
@@ -73,23 +75,13 @@ An optional external momentary button can be configured with `BUTTON_GPIO` if th
 
 ## 🎄 Scenes
 
-1. **Christmas Glider** – A genuine Conway's Game of Life glider travels diagonally across the grid in festive red and green. The glider then comes to rest and a decorative red ribbon with a golden centre gradually appears.
-2. **Enchanted Tree** – A glowing star appears at the top, followed by growing green branches, randomly appearing ornaments and travelling golden reflections. The ornaments fade independently, so the tree looks a little different every time.
-3. **Christmas Snowfall** – Independently timed snowflakes fall, drift sideways and accumulate in little piles at the bottom of the display. An occasional gust of wind sweeps the snow away, allowing the snowfall to begin again.
-4. **Christmas Candle** – A traditional red candle surrounded by green foliage, with a warm amber and white flame. Random variations in brightness and occasional simulated breezes make the flame flicker and sway.
-5. **Christmas Wreath** – A green wreath grows in both directions around the grid. Red and gold decorations travel around the ring, opposing waves of brightness circulate through it and a festive red bow completes the scene.
+1. **Christmas Glider** – A festive red-and-green glider moves diagonally across the display using the actual rules of Conway's Game of Life (B3/S23). Seventeen generations are calculated, with a new generation displayed every 800 ms. At the end of its journey, the glider is held in place while a sparkling red ribbon with a golden centre gradually appears. The ribbon is decorative, rather than part of the Life simulation.
+2. **Enchanted Tree** – A glowing star appears first, followed by successive rows of green branches and a small trunk. Red, gold, icy blue and warm white ornaments appear and fade at random locations, each with its own lifetime. Golden reflections sweep across the branches, and the star brightens during the finale.
+3. **Christmas Snowfall** – White and icy-blue snowflakes fall at different speeds, occasionally drifting sideways in the wind. Snow gathers into little piles at the bottom of the grid. When enough snow has accumulated, or after a period of time, a gust of wind clears the display from left to right and the snowfall begins again.
+4. **Christmas Candle** – A classic red Christmas candle sits on a bed of green foliage, topped with a warm golden and white flame. The flame sways from side to side and flickers with smoothly changing random brightness. Occasional simulated breezes cause it to lean and dim before recovering.
+5. **Christmas Wreath** – Green foliage grows in both directions around the display to form a wreath. Red and gold decorations travel around the ring, changing direction, while opposing waves of brightness circle the foliage. A stationary red ribbon with a golden centre completes the arrangement.
 
-### 🧬 A Little Christmas Computer Science
-
-The opening glider is not a pre-drawn animation. Its generations are calculated using Conway's original Game of Life rules (B3/S23):
-
-- A dead cell becomes alive when it has exactly three live neighbours.
-- A live cell survives when it has two or three live neighbours.
-- All other cells become or remain dead.
-
-The glider advances through 17 calculated states (generations 0 through 16), one generation every 800 ms. Its colours and brightness are decorative; they do not affect the simulation.
-
-Once the glider has completed its journey, it is held in place while the ribbon appears. The ribbon itself is decorative, not another Game of Life generation.
+All five scenes have their own animation logic. The glider uses a cellular automaton; the tree independently animates its ornaments; the snow models falling and accumulating flakes; the candle simulates a moving flame; and the wreath uses circular colour and brightness waves. No image files or pre-recorded animations are needed.
 
 ---
 
